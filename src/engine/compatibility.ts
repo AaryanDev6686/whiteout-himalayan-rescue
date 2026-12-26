@@ -5,7 +5,7 @@ interface Adapter {
 }
 interface GPUAccess { requestAdapter(options: { powerPreference: string }): Promise<Adapter | null> }
 export async function checkGPU(): Promise<{ ok: boolean; detail: string }> {
-  if (!window.isSecureContext) return { ok: false, detail: 'WebGPU requires a secure context. Open the local server at http://127.0.0.1:5173.' };
+  if (!window.isSecureContext) return { ok: false, detail: 'WebGPU requires HTTPS or a local server at http://127.0.0.1:5173.' };
   const gpu = (navigator as unknown as { gpu?: GPUAccess }).gpu;
   if (!gpu) return { ok: false, detail: 'This browser does not expose WebGPU. Use a current desktop Chrome or Edge.' };
   try {
